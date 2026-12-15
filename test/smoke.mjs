@@ -47,6 +47,7 @@ const fakeCtx = {
 apply(fakeCtx, { maxLogEntries: 500, maxReadEntries: 100, uiToken: TOKEN })
 
 if (!routes.length) throw new Error('no /comm route registered')
+if (routes[0].auth !== 'anonymous') throw new Error('DSH 0.3 defaults webServer routes to required auth; /comm must declare anonymous and check its own token')
 if (taps.length !== 1) throw new Error('expected one index tap')
 const tapped = taps[0]('<html><head></head><body></body></html>')
 if (!tapped.includes('window.__DSH_COMM__')) throw new Error('index tap must inject window.__DSH_COMM__')
