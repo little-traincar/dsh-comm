@@ -38,7 +38,7 @@ DSH 的内嵌通信调试台：**串口 / TCP 服务端 / TCP 客户端 / UDP** 
 
 ## 安装
 
-前提：DSH `0.3.0-rc.2`（其他版本未验证）。
+前提：DSH `0.4.0-alpha.1`（已适配并实测）；`0.3.0-rc.2` 的兼容声明保留。
 
 ### 方式一：从 GitHub 安装
 
@@ -256,13 +256,13 @@ node test/serial-bridge-rx.mjs
 - **自动回复（AI 模式）的固有形态**：回复以 user 消息注入专用会话；有去抖、冷却、回显抑制与每分钟上限（默认 30 次/分），待处理消息上限 50 条；依赖 DSH 会话服务。
 - **远程访问**：`/comm/bootstrap` 仅允许 loopback；从其他机器直连 DSH 地址时拿不到插件 token，独立网页需要手动带 token URL，且 token 每次重启会变。插件本身不额外加鉴权层。
 - **安装/更新后需重启 DSH**：UI 与 Host 代码在插件启动时加载，只刷新页面不会更新。
-- **兼容性**：面向 DSH `0.3.0-rc.2`，其他版本未验证。
+- **兼容性**：面向 DSH `0.4.0-alpha.1`，同时保留 DSH `0.3.0-rc.2` 起的 0.3 系列兼容声明；其他版本未验证。
 
 ## 安全提醒
 
 - `tcpServer` 绑 `0.0.0.0` 会把端口开到局域网；UDP 同理。默认建议只绑 `127.0.0.1`。
 - `/comm/ui` 和 `/comm/api/*` 用进程 token 保护，但 token 会出现在页面 URL 和 `window.__DSH_COMM__` 里，不要截图/外传。
-- `/comm` 路由在 DSH `0.3` 中显式声明 `auth: 'anonymous'`，由插件自己校验 `x-comm-token` / `token`；`/comm/bootstrap` 仍仅限 loopback。
+- `/comm` 路由在 DSH `0.3` 起显式声明 `auth: 'anonymous'`，由插件自己校验 `x-comm-token` / `token`；`/comm/bootstrap` 仍仅限 loopback。
 - 日志可能含设备序列号、密钥、协议明文，导出前自己确认。
 - 自定义背景图保存在本机 `DSH_HOME`，由 `/comm/asset/background` 提供且需要面板 token；不会上传到网络。
 - 插件 Host 半边在 DSH 进程里运行，拥有和 DSH 相同的文件/网络权限，只安装可信来源的插件。
